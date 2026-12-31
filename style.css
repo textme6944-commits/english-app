@@ -1,0 +1,45 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--ink:#f5f3ff;--mute:#b9b4dc;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.16)}
+body{min-height:100vh;background:#0d0b24;color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-x:hidden}
+.blob{position:fixed;width:320px;height:320px;border-radius:50%;filter:blur(80px);opacity:.55;z-index:-1;animation:float 12s ease-in-out infinite alternate}
+.b1{background:#7c3aed;top:-80px;right:-90px}.b2{background:#06b6d4;bottom:40px;left:-140px;animation-delay:-4s}.b3{background:#ec4899;top:42%;right:-180px;animation-delay:-8s}
+@keyframes float{to{transform:translate(40px,60px) scale(1.2)}}
+main{max-width:480px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 18px 130px;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(22px) scale(.97)}}
+h1{font-size:1.7rem;font-weight:900}h2{font-size:1.4rem;margin:14px 0}
+.m{color:var(--mute);font-size:.9rem}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:active{transform:scale(.95)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;justify-content:space-between;align-items:center}
+.fire{padding:6px 14px;font-weight:900}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:22px;margin:18px 0}
+.ring{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#22d3ee calc(var(--p)*1%),rgba(255,255,255,.12) 0);flex:none}
+.ring b{width:74px;height:74px;border-radius:50%;background:#1a1640;display:grid;place-items:center;font-size:1.2rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{padding:18px;text-align:right;display:flex;flex-direction:column;gap:8px}
+.ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--z));box-shadow:0 8px 20px -6px var(--a)}
+.c0{--a:#8b5cf6;--z:#6366f1}.c1{--a:#ec4899;--z:#f97316}.c2{--a:#06b6d4;--z:#3b82f6}.c3{--a:#10b981;--z:#84cc16}
+.btn{display:block;width:100%;padding:15px;margin-top:16px;border-radius:18px;font-weight:900;background:linear-gradient(120deg,#8b5cf6,#ec4899);box-shadow:0 10px 25px -8px #ec4899}
+.row{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;margin-top:10px}
+.en{direction:ltr;unicode-bidi:isolate;font-weight:900;font-size:1.2rem}
+.play{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);flex:none}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#8b5cf6)}
+.big{text-align:center;padding:30px 18px;margin:18px 0;font-size:2rem}
+.opt{display:block;width:100%;text-align:right;padding:15px 20px;margin-top:12px}
+.ok{background:rgba(16,185,129,.35);border-color:#34d399}.no{background:rgba(244,63,94,.35);border-color:#fb7185}
+.words{direction:ltr;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.slot{min-height:90px;padding:14px;align-content:center}
+.chip{padding:8px 16px;border-radius:14px;font-weight:600;background:var(--glass);border:1px solid var(--line)}
+.chip:disabled{opacity:.2}
+.flip{display:block;width:100%;height:270px;perspective:1000px;margin-top:18px}
+.in{display:grid;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.face{grid-area:1/1;display:grid;place-items:center;font-size:2rem;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+.turn .in{transform:rotateY(180deg)}
+nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:14px;right:14px;max-width:452px;margin:auto;display:flex;justify-content:space-around;padding:8px}
+nav button{display:flex;flex-direction:column;align-items:center;font-size:.75rem;color:var(--mute);padding:6px 14px;border-radius:18px;transition:.3s}
+nav button.on{color:#fff;background:linear-gradient(135deg,#8b5cf6,#6366f1)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
