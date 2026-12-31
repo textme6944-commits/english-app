@@ -14,8 +14,22 @@ xcss.textContent=`
 .act span{display:block;font-size:2.2rem}
 .pad{display:block;width:100%;aspect-ratio:1;background:#fff;border-radius:28px;touch-action:none;margin-top:14px}
 .center{text-align:center}
+#app.fit{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:96px}
+#app.fit h2{margin:4px 0;font-size:1.15rem;line-height:38px}
+#app.fit #back{float:right;width:38px;height:38px;margin:4px 0 0 10px}
+#app.fit .bar{clear:both;margin-top:6px}
+#app.fit .big{padding:10px;margin:10px 0 0;font-size:1.5rem;border-radius:20px}
+#app.fit .opt{padding:7px 16px;margin-top:8px;border-radius:18px}
+#app.fit .btn{padding:9px;margin-top:8px}
+#app.fit .flip{height:min(240px,32vh);margin-top:8px}
 `;
 document.head.appendChild(xcss);
+
+const showNoFit=show;
+show=function(html,tab){
+ app.classList.toggle('fit',html.includes('class="flip"')||(html.includes('class="bar"')&&html.includes('glass opt"')));
+ showNoFit(html,tab);
+};
 
 const homeNoActs=home;
 home=function(){
@@ -39,18 +53,27 @@ function trace(n,small){
  <button class="btn" id="check">✅ ببین چطور شد</button>
  <div class="acts" style="margin-top:12px"><button class="glass opt center" id="clr">🧽 پاک</button><button class="glass opt center" id="case">Aa</button><button class="glass opt center" id="nxt">بعدی ⬅️</button></div>`,'home');
  const c=$('.pad'),g=c.getContext('2d');
- const layer=()=>{const x=document.createElement('canvas');x.width=x.height=300;const k=x.getContext('2d');k.font='bold 230px Arial';k.textAlign='center';k.textBaseline='middle';return k};
+ const layer=()=>{
+  const x=document.createElement('canvas');x.width=x.height=300;
+  const k=x.getContext('2d');
+  k.font='bold 230px Arial';k.textAlign='center';k.textBaseline='middle';
+  return k;
+ };
  const mask=layer(),ink=layer();
  mask.fillText(ch,150,162);
  function reset(){
   g.clearRect(0,0,300,300);ink.clearRect(0,0,300,300);
-  g.font=mask.font;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#ddd6fe';g.fillText(ch,150,162);
+  g.font=mask.font;g.textAlign='center';g.textBaseline='middle';
+  g.fillStyle='#ddd6fe';g.fillText(ch,150,162);
   $('#msg').textContent='';
  }
  reset();say(up);
  let last=null;
  const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*300/r.height]};
- const line=(a,b)=>[g,ink].forEach(k=>{k.strokeStyle='#7c3aed';k.lineWidth=28;k.lineCap='round';k.beginPath();k.moveTo(...a);k.lineTo(b[0]+.1,b[1]);k.stroke()});
+ const line=(a,b)=>[g,ink].forEach(k=>{
+  k.strokeStyle='#7c3aed';k.lineWidth=28;k.lineCap='round';
+  k.beginPath();k.moveTo(...a);k.lineTo(b[0]+.1,b[1]);k.stroke();
+ });
  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);last=pos(e);line(last,last)};
  c.onpointermove=e=>{if(!last)return;const p=pos(e);line(last,p);last=p};
  c.onpointerup=c.onpointercancel=()=>last=null;
@@ -137,4 +160,11 @@ function speak(item){
    if(good&&!won){won=true;reward();confetti()}
    msg.textContent=good?'آفرین! خیلی خوب گفتی ⭐':`شنیدم: ${heard[0]} — دوباره بگو 💪`;
   };
-  ear.onerror=e=>{msg.textContent=e.error==='not-allowed'?'اجازه‌ی میکروفون را روشن کن.'
+  ear.onerror=e=>{
+   const why={'not-allowed':'اجازه‌ی میکروفون را روشن کن.',network:'اینترنت لازم است.'};
+   msg.textContent=why[e.error]||'صدایی نشنیدم. دوباره بزن.';
+  };
+  ear.start();
+ };
+}
+// END
