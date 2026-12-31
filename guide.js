@@ -2,9 +2,10 @@ const css=document.createElement('style');
 css.textContent=`
 nav{align-items:center}
 nav button{padding:6px 8px}
-nav .owl-tab{width:78px;height:78px;margin-top:-38px;border-radius:50%;justify-content:center;flex:none;padding:0;background:linear-gradient(135deg,#fde047,#f59e0b);border:5px solid var(--bg,#0d0b24);box-shadow:0 0 24px #f59e0baa}
-nav .owl-tab.on{background:linear-gradient(135deg,#fef08a,#fb923c);box-shadow:0 0 36px #fbbf24}
+nav .owl-tab{width:58px;height:58px;margin-top:-26px;border-radius:50%;justify-content:center;flex:none;padding:0;background:linear-gradient(135deg,#c4b5fd,#6366f1);border:4px solid var(--bg,#0d0b24);box-shadow:0 6px 18px -4px #8b5cf6aa}
+nav .owl-tab.on{background:linear-gradient(135deg,#f5d0fe,#8b5cf6);box-shadow:0 0 24px #a78bfa}
 .owlsvg{stroke:none;width:52px;height:52px}
+nav .owlsvg{width:39px;height:39px}
 .owl{display:flex;gap:12px;align-items:center;padding:14px;margin:16px 0}
 .owl .owlsvg{flex:none}
 .owl-big{text-align:center;padding:24px 18px}
@@ -38,6 +39,14 @@ function owlHello(){
  if(next>=0)$('#go').onclick=()=>lesson(next);
  $('#game').onclick=()=>listen();
 }
+
+const homeWithGame=home;
+home=function(){
+ homeWithGame();
+ app.querySelectorAll('.btn').forEach(b=>{
+  if(b.textContent.includes('بازی شنیداری'))b.remove();
+ });
+};
 
 const showNoOwl=show;
 show=function(html,tab){
