@@ -54,4 +54,53 @@ app.addEventListener('click',e=>{
  const text=word.textContent;
  setTimeout(()=>say(text),450);
 });
+
+speak=function(item){
+ const [word,pic]=item;
+ show(`${head('🎤 بگو!')}<div class="glass big"><div style="font-size:6rem">${pic}</div><div class="en">${word}</div></div>
+ <button class="glass opt center" id="hear">🔊 اول بشنو</button>
+ <button class="btn" id="mic">🎤 حالا تو بگو</button>
+ <p id="msg" class="center"></p>
+ <button class="glass opt center" id="nxt">کلمه‌ی بعد</button>`,'home');
+ $('#back').onclick=()=>home();
+ $('#hear').onclick=()=>say(word);
+ $('#nxt').onclick=()=>speak(mix(PICS.filter(p=>p[0]!==word))[0]);
+ const mic=$('#mic'),msg=$('#msg');
+ let won=false;
+ mic.onclick=async()=>{
+  if(!navigator.mediaDevices||!window.MediaRecorder){msg.textContent='این مرورگر ضبط صدا ندارد. با Chrome امتحان کن.';return}
+  mic.disabled=true;
+  mic.textContent='⏳ اجازه‌ی میکروفون…';
+  msg.textContent='';
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   if(!mic.isConnected){stream.getTracks().forEach(t=>t.stop());return}
+   const rec=new MediaRecorder(stream),parts=[];
+   rec.ondataavailable=e=>parts.push(e.data);
+   rec.onstop=()=>{
+    stream.getTracks().forEach(t=>t.stop());
+    if(!mic.isConnected)return;
+    const url=URL.createObjectURL(new Blob(parts,{type:rec.mimeType}));
+    const mine=new Audio(url);
+    mic.disabled=false;
+    mic.textContent='🎤 دوباره بگو';
+    msg.innerHTML='صدای تو 👇<br><button class="play" id="me">▶️</button> <button class="play" id="good">👍</button>';
+    $('#me').onclick=()=>mine.play();
+    $('#good').onclick=()=>{
+     if(!won){won=true;reward();confetti();beep(true)}
+     msg.textContent='آفرین! ⭐';
+    };
+    mine.play().catch(()=>{});
+   };
+   rec.start();
+   mic.textContent='🔴 حالا بگو…';
+   setTimeout(()=>rec.stop(),3000);
+  }catch(e){
+   mic.disabled=false;
+   mic.textContent='🎤 حالا تو بگو';
+   msg.textContent='میکروفون باز نشد. اجازه‌ی آن را در تنظیمات مرورگر روشن کن.';
+  }
+ };
+};
 // END
